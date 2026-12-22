@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<meta name="theme-color" content="#111827">
+
+<title>С Днем Рождения, БОСС!</title>
+
+
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+
+html, body {
+
+    margin: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #101522;
+
+    color: white;
+
+    font-family: system-ui, Arial;
+
+    touch-action: none;
+
+}
+
+
+
+#rotate {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99;
+
+    background: #101522;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 28px;
+
+    font-weight: 800;
+
+    font-size: 22px;
+
+}
+
+
+
+#rotate .phone {
+
+    display: block;
+
+    font-size: 58px;
+
+    margin-bottom: 16px;
+
+    transform: rotate(90deg);
+
+}
+
+
+
+@media (orientation: portrait) {
+
+    #rotate {
+
+        display: flex;
+
+    }
+
+
+
+    #game {
+
+        display: none;
+
+    }
+
+}
+
+
+
+#wrap {
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: radial-gradient(circle, #25334b, #101522 75%);
+
+}
+
+
+
+#game {
+
+    position: relative;
+
+    width: min(100vw, 177.78vh);
+
+    height: min(56.25vw, 100vh);
+
+    aspect-ratio: 16 / 9;
+
+    background: #172b2a;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 40px #0009;
+
+}
+
+
+
+canvas {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    image-rendering: auto;
+
+}
+
+
+
+#hud {
+
+    position: absolute;
+
+    inset: 10px 12px auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    pointer-events: none;
+
+    text-shadow: 2px 2px #000;
+
+    font-weight: 800;
+
+    font-size: clamp(10px, 2vw, 16px);
+
+}
+
+
+
+.bar {
+
+    width: clamp(90px, 18vw, 180px);
+
+    height: 10px;
+
+    background: #401d27;
+
+    border: 2px solid #fff8;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    margin-top: 4px;
+
+}
+
+
+
+.fill {
+
+    height: 100%;
+
+    background: #ff5265;
+
+    width: 100%;
+
+}
+
+
+
+#bossbar {
+
+    position: absolute;
+
+    top: 44px;
+
+    left: 25%;
+
+    width: 50%;
+
+    display: none;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    text-shadow: 2px 2px #000;
+
+}
+
+
+
+#bossbar .bar {
+
+    width: 100%;
+
+    height: 12px;
+
+}
+
+
+
+#controls {
+
+    position: absolute;
+
+    inset: auto 0 3%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 0 4%;
+
+    pointer-events: none;
+
+}
+
+
+
+.pad {
+
+    display: grid;
+
+    grid-template: repeat(2, clamp(42px, 8vw, 68px)) / repeat(3, clamp(42px, 8vw, 68px));
+
+    gap: 4px;
+
+    pointer-events: auto;
+
+}
+
+
+
+.ctrl {
+
+    border: 1px solid #ffffff66;
+
+    background: #152033cc;
+
+    color: white;
+
+    border-radius: 12px;
+
+    font-size: clamp(23px, 4.6vw, 32px);
+
+    font-weight: 900;
+
+    box-shadow: 0 3px #0008;
+
+    touch-action: none;
+
+    user-select: none;
+
+}
+
+
+
+.up { grid-column: 2; }
+
+.left { grid-column: 1; grid-row: 2; }
+
+.down { grid-column: 2; grid-row: 2; }
+
+.right { grid-column: 3; grid-row: 2; }
+
+
+
+#action {
+
+    align-self: end;
+
+    width: clamp(72px, 14vw, 104px);
+
+    height: clamp(72px, 14vw, 104px);
+
+    border-radius: 50%;
+
+    background: #a7353cdd;
+
+    border: 2px solid #fff8;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    pointer-events: auto;
+
+}
+
+
+
+#overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #08101ddd;
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+
+
+.panel {
+
+    max-width: 560px;
+
+    background: #18263a;
+
+    border: 3px solid #f4c96b;
+
+    padding: clamp(16px, 4vw, 30px);
+
+    box-shadow: 8px 8px #0008;
+
+    border-radius: 8px;
+
+}
+
+
+
+h1 {
+
+    font-size: clamp(24px, 5vw, 46px);
+
+    margin: 0 0 10px;
+
+    color: #ffd66e;
+
+    text-shadow: 3px 3px #743b24;
+
+}
+
+
+
+p {
+
+    font-size: clamp(12px, 2vw, 16px);
+
+    line-height: 1.45;
+
+    color: #e5e9f1;
+
+}
+
+
+
+.start {
+
+    background: #e5a83b;
+
+    border: 0;
+
+    border-bottom: 4px solid #8a4c24;
+
+    padding: 12px 28px;
+
+    border-radius: 5px;
+
+    font-weight: 900;
+
+    font-size: 16px;
+
+    color: #21170c;
+
+}
+
+
+
+#hint {
+
+    position: absolute;
+
+    bottom: 2%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: clamp(8px, 1.4vw, 12px);
+
+    color: #fff9;
+
+    text-shadow: 1px 1px #000;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div id="rotate">
+
+    <div>
+
+        <span class="phone">📱</span>
+
+        ПОВЕРНИ ТЕЛЕФОН<br>
+
+        ГОРИЗОНТАЛЬНО
+
+    </div>
+
+</div>
+
+
+
+<div id="wrap">
+
+<div id="game">
+
+
+
+<canvas id="c" width="960" height="540"></canvas>
+
+
+
+<div id="hud">
+
+    <div>
+
+        <div id="level">ЛОКАЦИЯ 1/3</div>
+
+        <div class="bar"><div class="fill" id="hp"></div></div>
+
+    </div>
+
+    <div id="score">ОЧКИ: 0</div>
+
+</div>
+
+
+
+<div id="bossbar">
+
+    БОСС
+
+    <div class="bar">
+
+        <div class="fill" id="bosshp" style="background:#b34cff"></div>
+
+    </div>
+
+</div>
+
+
+
+<div id="controls">
+
+    <div class="pad">
+
+        <button class="ctrl up" data-dir="up">▲</button>
+
+        <button class="ctrl left" data-dir="left">◀</button>
+
+        <button class="ctrl down" data-dir="down">▼</button>
+
+        <button class="ctrl right" data-dir="right">▶</button>
+
+    </div>
+
+
+
+    <button id="action">УДАР</button>
+
+</div>
+
+
+
+
+
+
+
+<div id="overlay">
+
+    <div class="panel">
+
+        <h1>С Днем Рождения, БОСС!</h1>
+
+        <p>
+
+            Легенда, сегодня твой день.
+
+            Три локации, знакомые лица и один опасный босс.
+
+            Меч сам находит ближайшую цель.
+
+        </p>
+
+        <button class="start" id="start">
+
+            НАЧАТЬ ПРИКЛЮЧЕНИЕ
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const c = document.getElementById('c');
+
+const x = c.getContext('2d');
+
+
+
+x.imageSmoothingEnabled = false;
+
+
+
+const im = {};
+
+
+
+for (const n of ['player_pixel', 'enemy1', 'enemy2', 'boss']) {
+
+    im[n] = new Image();
+
+    im[n].src = 'assets/' + n + (n === 'player_pixel' ? '.png' : '.jpg');
+
+}
+
+
+
+const audio = {};
+
+
+
+for (const n of [
+
+    'enemy1_death',
+
+    'enemy2_death',
+
+    'boss_warning',
+
+    'boss_after'
+
+]) {
+
+    audio[n] = 'assets/' + n + '.mp3';
+
+}
+
+
+
+function sound(n) {
+
+    try {
+
+        const a = new Audio(audio[n]);
+
+        a.volume = 0.95;
+
+        a.play().catch(err => console.error('Audio error:', n, err));
+
+    } catch (e) {
+
+        console.error(e);
+
+    }
+
+}
+
+
+
+let mode = 'menu';
+
+
+
+let hero = {
+
+    x: 480,
+
+    y: 280,
+
+    hp: 100,
+
+    angle: 0
+
+};
+
+
+
+let foes = [];
+
+let boss = null;
+
+let score = 0;
+
+let stage = 1;
+
+
+
+let spawned = 0;
+
+let lastSpawn = 0;
+
+let attack = 0;
+
+
+
+let bossClock = 3;
+
+let bossPhase = 'idle';
+
+
+
+
+let rocket = null;
+
+let explosion = null;
+let bossWarningAudio = null;
+let bossAttackToken = 0;
+
+
+
+
+
+
+let keys = {
+
+    up: false,
+
+    down: false,
+
+    left: false,
+
+    right: false
+
+};
+
+
+
+let notice = '';
+
+let noticeUntil = 0;
+
+let last = 0;
+
+
+
+function sprite(image, a, b, r, kind = 'enemy') {
+
+    x.save();
+
+    x.translate(a, b);
+
+    x.scale(1.75, 1.75);
+
+    x.imageSmoothingEnabled = false;
+
+
+
+    x.fillStyle = '#0008';
+
+    x.beginPath();
+
+    x.ellipse(0, r * 0.72, r * 0.78, r * 0.28, 0, 0, 7);
+
+    x.fill();
+
+
+
+    x.fillStyle = kind === 'player' ? '#263b68' : '#252536';
+
+    x.fillRect(-r * 0.48, r * 0.28, r * 0.34, r * 0.55);
+
+    x.fillRect(r * 0.14, r * 0.28, r * 0.34, r * 0.55);
+
+
+
+    x.fillStyle = kind === 'player' ? '#3d75a5' : '#6b3440';
+
+    x.fillRect(-r * 0.62, -r * 0.12, r * 1.24, r * 0.72);
+
+
+
+    if (image.complete && image.naturalWidth) {
+
+        // Фотографии масштабируем с интерполяцией, чтобы они не выглядели пиксельными.
+        x.imageSmoothingEnabled = true;
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(image, -r * 0.55, -r * 1.05, r * 1.1, r * 1.1);
+        x.imageSmoothingEnabled = false;
+
+    } else {
+
+        x.fillStyle = '#e7b45b';
+
+        x.fillRect(-r * 0.55, -r * 1.05, r * 1.1, r * 1.1);
+
+    }
+
+
+
+    x.strokeStyle = '#171923';
+
+    x.lineWidth = 3;
+
+    x.strokeRect(-r * 0.62, -r * 0.12, r * 1.24, r * 0.72);
+
+
+
+    x.fillStyle = '#e6c46b';
+
+    x.fillRect(-r * 0.5, r * 0.25, r, 4);
+
+
+
+    x.restore();
+
+    x.imageSmoothingEnabled = false;
+
+}
+
+
+
+function spawn(type) {
+
+    let side = Math.floor(Math.random() * 4);
+
+
+
+    let a = side === 0 ? 18 :
+
+            side === 1 ? 942 :
+
+            Math.random() * 900 + 30;
+
+
+
+    let b = side === 2 ? 18 :
+
+            side === 3 ? 522 :
+
+            Math.random() * 480 + 30;
+
+
+
+    foes.push({
+
+        x: a,
+
+        y: b,
+
+        hp: type === 1 ? 2 : 3,
+
+        type,
+
+        speed: type === 1 ? 60 : 43,
+
+        r: 23
+
+    });
+
+}
+
+
+
+function begin() {
+
+    foes = [];
+
+    spawned = 0;
+
+
+
+    boss = null;
+
+    rocket = null;
+
+    explosion = null;
+
+
+
+    bossPhase = 'idle';
+    bossAttackToken++;
+    if (bossWarningAudio) {
+        bossWarningAudio.pause();
+        bossWarningAudio = null;
+    }
+
+    hero.hp = Math.min(100, hero.hp + 20);
+
+
+
+    document.getElementById('bossbar').style.display = 'none';
+
+    document.getElementById('level').textContent =
+
+        'ЛОКАЦИЯ ' + stage + '/3';
+
+
+
+    notice = 'ЛОКАЦИЯ ' + stage;
+
+    noticeUntil = performance.now() + 1700;
+
+
+
+    if (stage === 3) {
+
+        spawn(1);
+
+        spawn(2);
+
+        spawned = 2;
+
+    }
+
+}
+
+
+
+function nearest() {
+
+    return [
+
+        ...foes,
+
+        ...(boss ? [boss] : [])
+
+    ].sort((a, b) =>
+
+        Math.hypot(a.x - hero.x, a.y - hero.y) -
+
+        Math.hypot(b.x - hero.x, b.y - hero.y)
+
+    )[0];
+
+}
+
+
+
+function finish() {
+
+    mode = 'win';
+
+
+
+    document.getElementById('overlay').style.display = 'flex';
+
+
+
+    document.querySelector('.panel').innerHTML = `
+
+        <h1>ПОБЕДА!</h1>
+
+        <p>
+
+            ФИНАЛЬНЫЙ БОСС ПОВЕРЖЕН!<br><br>
+
+            С днём рождения, БOSS!
+
+            Желаю больше депаи респекта. Уважай дальше блятьнах, огоньпоблядскомухутору и аидитынахуйсосвоимблятьдотом,
+            а также не забывай все, чему тебя учил Юрьевич, Овсепка и Яндекс Геннадьевна!
+
+        </p>
+
+        <p style="color:#ffd66e">
+
+            МИССИЯ ВЫПОЛНЕНА · ${score} ОЧКОВ
+
+        </p>
+
+    `;
+
+}
+
+
+
+function start() {
+
+    try {
+
+        if (document.documentElement.requestFullscreen) {
+
+            document.documentElement.requestFullscreen()
+
+                .then(() => screen.orientation?.lock?.('landscape'))
+
+                .catch(() => {});
+
+        }
+
+    } catch (e) {}
+
+
+
+    mode = 'play';
+
+    stage = 1;
+
+    score = 0;
+
+
+
+    hero = {
+
+        x: 480,
+
+        y: 280,
+
+        hp: 100,
+
+        angle: 0
+
+    };
+
+
+
+    bossClock = 3;
+
+    attack = 0;
+
+
+
+    begin();
+
+
+
+    document.getElementById('overlay').style.display = 'none';
+
+
+
+    last = performance.now();
+
+    requestAnimationFrame(loop);
+
+}
+
+
+
+document.getElementById('start').onclick = start;
+
+
+
+function update(dt, t) {
+
+    if (mode !== 'play') return;
+
+
+
+    let dx = +keys.right - +keys.left;
+
+    let dy = +keys.down - +keys.up;
+
+
+
+    let l = Math.hypot(dx, dy) || 1;
+
+
+
+    hero.x = Math.max(24, Math.min(936, hero.x + dx / l * 190 * dt));
+
+    hero.y = Math.max(24, Math.min(516, hero.y + dy / l * 190 * dt));
+
+
+
+    for (const e of foes) {
+
+        let a = Math.atan2(hero.y - e.y, hero.x - e.x);
+
+        let d = Math.hypot(hero.x - e.x, hero.y - e.y);
+
+
+
+        if (d > 35) {
+
+            e.x += Math.cos(a) * e.speed * dt;
+
+            e.y += Math.sin(a) * e.speed * dt;
+
+        } else if (Math.random() < dt * 1.4) {
+
+            hero.hp = Math.max(0, hero.hp - 25);
+
+        }
+
+    }
+
+
+
+    attack -= dt;
+
+
+
+    let target = nearest();
+
+
+
+    if (
+
+        target &&
+
+        Math.hypot(target.x - hero.x, target.y - hero.y) < 100 &&
+
+        attack <= 0
+
+    ) {
+
+        target.hp--;
+
+
+
+        hero.angle = Math.atan2(
+
+            target.y - hero.y,
+
+            target.x - hero.x
+
+        );
+
+
+
+        attack = 0.48;
+
+
+
+        if (target.hp <= 0) {
+
+            if (target === boss) {
+
+                finish();
+
+                return;
+
+            } else {
+
+                foes.splice(foes.indexOf(target), 1);
+
+                score += 100;
+
+
+
+                sound(
+
+                    target.type === 1
+
+                        ? 'enemy1_death'
+
+                        : 'enemy2_death'
+
+                );
+
+            }
+
+        }
+
+    }
+
+
+
+    if (!boss) {
+
+        if (
+
+            foes.length < 5 &&
+
+            spawned < 8 &&
+
+            t - lastSpawn > 750
+
+        ) {
+
+            spawn(
+
+                stage === 1
+
+                    ? 1
+
+                    : stage === 2
+
+                        ? 2
+
+                        : Math.random() < 0.5 ? 1 : 2
+
+            );
+
+
+
+            spawned++;
+
+            lastSpawn = t;
+
+        }
+
+
+
+        if (spawned >= 8 && foes.length === 0) {
+
+            if (stage < 3) {
+
+                stage++;
+
+                begin();
+
+            } else {
+
+                boss = {
+
+                    x: 480,
+
+                    y: 100,
+
+                    hp: 30,
+
+                    max: 30,
+
+                    r: 42
+
+                };
+
+
+
+                document.getElementById('bossbar').style.display = 'block';
+
+
+
+                notice = 'ФИНАЛЬНЫЙ БОСС';
+
+                noticeUntil = t + 1800;
+
+            }
+
+        }
+
+    } else {
+
+        let a = Math.atan2(hero.y - boss.y, hero.x - boss.x);
+
+        let d = Math.hypot(hero.x - boss.x, hero.y - boss.y);
+
+
+
+        if (d > 125) {
+
+            boss.x += Math.cos(a) * 30 * dt;
+
+            boss.y += Math.sin(a) * 30 * dt;
+
+        }
+
+
+
+        bossClock -= dt;
+
+        // Запуск ракеты сразу после фактического окончания предупреждения.
+        if (bossPhase === 'idle' && bossClock <= 0) {
+            bossClock = 5.5;
+            bossPhase = 'warning';
+
+            const token = ++bossAttackToken;
+            const warning = new Audio(audio.boss_warning);
+            bossWarningAudio = warning;
+            warning.volume = 0.95;
+
+            let launched = false;
+            const launch = () => {
+                if (launched || token !== bossAttackToken || mode !== 'play') return;
+                launched = true;
+                bossWarningAudio = null;
+
+                // Босс фиксирует позицию игрока в момент выстрела.
+                // Ракета летит туда по прямой и больше не наводится на героя.
+                const targetX = hero.x;
+                const targetY = hero.y;
+                const angle = Math.atan2(targetY - boss.y, targetX - boss.x);
+                rocket = {
+                    x: boss.x,
+                    y: boss.y,
+                    vx: Math.cos(angle),
+                    vy: Math.sin(angle),
+                    angle,
+                    targetX,
+                    targetY,
+                    speed: 245,
+                    life: 0
+                };
+                bossPhase = 'rocket';
+            };
+
+            warning.addEventListener('ended', launch, { once: true });
+            warning.addEventListener('error', launch, { once: true });
+            warning.play().catch(launch);
+        }
+
+        // Ракета летит к отмеченной точке. Игрок может уйти с траектории.
+        if (rocket) {
+            rocket.life += dt;
+            const oldX = rocket.x;
+            const oldY = rocket.y;
+            const dx = rocket.targetX - rocket.x;
+            const dy = rocket.targetY - rocket.y;
+            const distance = Math.hypot(dx, dy);
+            const step = rocket.speed * dt;
+            const reachedTarget = distance <= step;
+
+            if (reachedTarget) {
+                rocket.x = rocket.targetX;
+                rocket.y = rocket.targetY;
+            } else {
+                rocket.x += rocket.vx * step;
+                rocket.y += rocket.vy * step;
+            }
+
+            // Учитываем пересечение траектории за кадр, чтобы быстрая ракета
+            // не могла пролететь сквозь персонажа между двумя обновлениями.
+            const sx = rocket.x - oldX;
+            const sy = rocket.y - oldY;
+            const segLen2 = sx * sx + sy * sy;
+            const projection = segLen2 > 0
+                ? Math.max(0, Math.min(1,
+                    ((hero.x - oldX) * sx + (hero.y - oldY) * sy) / segLen2))
+                : 0;
+            const closestX = oldX + sx * projection;
+            const closestY = oldY + sy * projection;
+            const hit = Math.hypot(hero.x - closestX, hero.y - closestY) < 25;
+
+            if (hit || reachedTarget || rocket.life > 5) {
+                if (hit) hero.hp = Math.max(0, hero.hp - 50);
+                explosion = {
+                    x: rocket.x,
+                    y: rocket.y,
+                    age: 0
+                };
+                rocket = null;
+                bossPhase = 'explosion';
+                sound('boss_after');
+            }
+        }
+
+        if (explosion) {
+            explosion.age += dt;
+
+            if (explosion.age > 0.7) {
+                explosion = null;
+                bossPhase = 'idle';
+            }
+        }
+
+        document.getElementById('bosshp').style.width =
+
+            (boss.hp / boss.max * 100) + '%';
+
+    }
+
+
+
+    if (hero.hp <= 0) {
+
+        mode = 'dead';
+
+
+
+        document.getElementById('overlay').style.display = 'flex';
+
+
+
+        document.querySelector('.panel').innerHTML = `
+
+            <h1>ТЫ ПОВЕРЖЕН</h1>
+
+            <p>Даже легендам иногда нужен второй заход.</p>
+
+            <button class="start" onclick="location.reload()">
+
+                ЕЩЁ РАЗ
+
+            </button>
+
+        `;
+
+    }
+
+
+
+    document.getElementById('hp').style.width = hero.hp + '%';
+
+
+
+    document.getElementById('score').textContent =
+
+        'ОЧКИ: ' + score;
+
+}
+
+
+
+function draw(t) {
+
+    x.clearRect(0, 0, 960, 540);
+
+
+
+    let colors = [
+
+        ['#254b3b', '#35694b'],
+
+        ['#293c55', '#3a5872'],
+
+        ['#49354e', '#69445e']
+
+    ];
+
+
+
+    let p = colors[stage - 1];
+
+
+
+    x.fillStyle = p[0];
+
+    x.fillRect(0, 0, 960, 540);
+
+
+
+    x.fillStyle = p[1];
+
+
+
+    for (let y = 0; y < 540; y += 48) {
+
+        for (let a = 0; a < 960; a += 48) {
+
+            x.globalAlpha = ((a + y) / 48 % 2) ? 0.13 : 0.06;
+
+            x.fillRect(a + 2, y + 2, 43, 43);
+
+        }
+
+    }
+
+
+
+    x.globalAlpha = 1;
+
+
+
+    x.strokeStyle = '#ffffff22';
+
+    x.lineWidth = 5;
+
+    x.strokeRect(12, 12, 936, 516);
+
+
+
+    for (const e of foes) {
+
+        sprite(
+
+            im[e.type === 1 ? 'enemy1' : 'enemy2'],
+
+            e.x,
+
+            e.y,
+
+            e.r
+
+        );
+
+    }
+
+
+
+    if (boss) {
+
+        sprite(im.boss, boss.x, boss.y, boss.r);
+
+
+
+        x.fillStyle = 'white';
+
+        x.font = 'bold 14px monospace';
+
+        x.fillText('BOSS', boss.x - 20, boss.y - 52);
+
+    }
+
+
+
+    // Ракета*
+
+    if (rocket) {
+
+        x.save();
+
+
+
+        x.translate(rocket.x, rocket.y);
+
+        x.rotate(Math.atan2(rocket.vy, rocket.vx));
+
+
+
+        x.fillStyle = '#e7e7e7';
+
+        x.beginPath();
+
+        x.moveTo(15, 0);
+
+        x.lineTo(-9, -6);
+
+        x.lineTo(-6, 0);
+
+        x.lineTo(-9, 6);
+
+        x.closePath();
+
+        x.fill();
+
+
+
+        x.fillStyle = '#ff8b32';
+
+        x.beginPath();
+
+        x.moveTo(-7, -3);
+
+        x.lineTo(-18, 0);
+
+        x.lineTo(-7, 3);
+
+        x.fill();
+
+
+
+        x.restore();
+
+    }
+
+
+
+    // Взрыв*
+
+    if (explosion) {
+
+        let k = explosion.age / 0.7;
+
+        let rad = 10 + 78 * k;
+
+
+
+        x.save();
+
+        x.globalAlpha = 1 - k;
+
+
+
+        x.fillStyle = '#ffcf48';
+
+        x.beginPath();
+
+
+
+        for (let i = 0; i < 16; i++) {
+
+            let a = i * Math.PI / 8;
+
+            let r = i % 2 ? rad * 0.58 : rad;
+
+
+
+            x.lineTo(
+
+                explosion.x + Math.cos(a) * r,
+
+                explosion.y + Math.sin(a) * r
+
+            );
+
+        }
+
+
+
+        x.closePath();
+
+        x.fill();
+
+
+
+        x.fillStyle = '#f45b28';
+
+        x.beginPath();
+
+        x.arc(explosion.x, explosion.y, rad * 0.62, 0, Math.PI * 2);
+
+        x.fill();
+
+
+
+        x.fillStyle = '#fff3b0';
+
+        x.beginPath();
+
+        x.arc(explosion.x, explosion.y, rad * 0.28, 0, Math.PI * 2);
+
+        x.fill();
+
+
+
+        x.restore();
+
+    }
+
+
+
+    sprite(im.player_pixel, hero.x, hero.y, 24, 'player');
+
+
+
+    if (attack > 0.28) {
+
+        x.strokeStyle = '#f9e38c';
+
+        x.lineWidth = 7;
+
+
+
+        x.beginPath();
+
+
+
+        x.arc(
+
+            hero.x,
+
+            hero.y,
+
+            37,
+
+            hero.angle - 0.65,
+
+            hero.angle + 0.65
+
+        );
+
+
+
+        x.stroke();
+
+    }
+
+
+
+    if (t < noticeUntil) {
+
+        x.fillStyle = 'white';
+
+        x.font = 'bold 28px monospace';
+
+        x.textAlign = 'center';
+
+        x.fillText(notice, 480, 90);
+
+        x.textAlign = 'left';
+
+    }
+
+}
+
+
+
+function loop(t) {
+
+    if (mode !== 'play') return;
+
+
+
+    let dt = Math.min(0.04, (t - last) / 1000);
+
+
+
+    update(dt, t);
+
+    draw(t);
+
+
+
+    last = t;
+
+
+
+    requestAnimationFrame(loop);
+
+}
+
+
+
+// Сенсорное управление*
+
+document.querySelectorAll('[data-dir]').forEach(b => {
+
+    let d = b.dataset.dir;
+
+
+
+    b.addEventListener('pointerdown', e => {
+
+        e.preventDefault();
+
+        keys[d] = true;
+
+        b.setPointerCapture(e.pointerId);
+
+    });
+
+
+
+    for (let ev of [
+
+        'pointerup',
+
+        'pointercancel',
+
+        'lostpointercapture'
+
+    ]) {
+
+        b.addEventListener(ev, () => {
+
+            keys[d] = false;
+
+        });
+
+    }
+
+});
+
+
+
+document.getElementById('action').addEventListener(
+
+    'pointerdown',
+
+    e => {
+
+        e.preventDefault();
+
+        attack = 0;
+
+    }
+
+);
+
+
+
+// Клавиатура*
+
+window.addEventListener('keydown', e => {
+
+    let k = e.key.toLowerCase();
+
+
+
+    if (k === 'w' || k === 'arrowup') keys.up = true;
+
+    if (k === 's' || k === 'arrowdown') keys.down = true;
+
+    if (k === 'a' || k === 'arrowleft') keys.left = true;
+
+    if (k === 'd' || k === 'arrowright') keys.right = true;
+
+});
+
+
+
+window.addEventListener('keyup', e => {
+
+    let k = e.key.toLowerCase();
+
+
+
+    if (k === 'w' || k === 'arrowup') keys.up = false;
+
+    if (k === 's' || k === 'arrowdown') keys.down = false;
+
+    if (k === 'a' || k === 'arrowleft') keys.left = false;
+
+    if (k === 'd' || k === 'arrowright') keys.right = false;
+
+});
+
+</script>
+
+
+
+</body>
+
+</html>
